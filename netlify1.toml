@@ -1,0 +1,20 @@
+# Netlify config for the Unified Contact View demo (GHL-direct)
+
+[build]
+  command = "npm run build"   # Vite/CRA/Next — adjust to your setup
+  publish = "dist"            # Vite default; CRA = "build", Next = ".next"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Functions v2 declares its own route via `export const config = { path }`,
+# so no [[redirects]] block is needed for /api/ghl/contact/:id.
+# If you prefer classic functions, uncomment:
+# [[redirects]]
+#   from = "/api/ghl/contact/*"
+#   to   = "/.netlify/functions/ghl-contact/:splat"
+#   status = 200
+
+[functions]
+  node_bundler = "esbuild"
